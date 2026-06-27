@@ -1,0 +1,68 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(Skate3NativeModLoader LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(DIST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/dist")
+
+add_library(XInputProxy SHARED
+    src/dllmain.cpp
+    src/xinput_proxy.cpp
+    src/xinput_proxy.h
+    src/mod_loader.cpp
+    src/mod_loader.h
+    src/logger.cpp
+    src/logger.h
+    src/path_utils.cpp
+    src/path_utils.h
+)
+
+target_include_directories(XInputProxy PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_compile_definitions(XInputProxy PRIVATE
+    WIN32_LEAN_AND_MEAN
+    NOMINMAX
+)
+
+set_target_properties(XInputProxy PROPERTIES
+    OUTPUT_NAME "XInput1_4"
+    RUNTIME_OUTPUT_DIRECTORY "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_DEBUG "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_RELWITHDEBINFO "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_MINSIZEREL "${DIST_DIR}"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
+)
+
+add_library(example_mod SHARED
+    example_mod/example_mod.cpp
+)
+
+target_compile_definitions(example_mod PRIVATE
+    WIN32_LEAN_AND_MEAN
+    NOMINMAX
+)
+
+set_target_properties(example_mod PROPERTIES
+    OUTPUT_NAME "example_mod"
+    RUNTIME_OUTPUT_DIRECTORY "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${DIST_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_DEBUG "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_RELWITHDEBINFO "${DIST_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_MINSIZEREL "${DIST_DIR}"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
+)

@@ -1,0 +1,10 @@
+^M:\SKATE 3 MODDING AND SAVES\NATIVE BUILD\CODING\BASE DLL HOOK\BUILD\VS2022\CMAKEFILES\146E51925C7B4D982216CA89062B575E\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SM:/Skate 3 Modding and saves/Native build/coding/base dll hook" "-BM:/Skate 3 Modding and saves/Native build/coding/base dll hook/build/vs2022" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "M:/Skate 3 Modding and saves/Native build/coding/base dll hook/build/vs2022/Skate3NativeModLoader.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

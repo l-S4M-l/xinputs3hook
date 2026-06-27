@@ -1,0 +1,4 @@
+M:/Skate 3 Modding and saves/Native build/coding/base dll hook/build/vs2022/CMakeFiles/XInputProxy.dir
+M:/Skate 3 Modding and saves/Native build/coding/base dll hook/build/vs2022/CMakeFiles/example_mod.dir
+M:/Skate 3 Modding and saves/Native build/coding/base dll hook/build/vs2022/CMakeFiles/ALL_BUILD.dir
+M:/Skate 3 Modding and saves/Native build/coding/base dll hook/build/vs2022/CMakeFiles/ZERO_CHECK.dir
